@@ -27,6 +27,7 @@ const outfit = Outfit({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
   "https://kashyap-portfolio.vercel.app";
+const faviconVersion = "v2";
 
 export const metadata: Metadata = {
   title: "Kashyap Patel — Software Engineer | Full Stack · Cloud · AI/ML",
@@ -44,9 +45,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   manifest: "/site.webmanifest",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
-    shortcut: ["/favicon.svg"],
-    apple: [{ url: "/apple-touch-icon.svg", type: "image/svg+xml", sizes: "180x180" }],
+    icon: [
+      {
+        url: `/favicon.svg?${faviconVersion}`,
+        type: "image/svg+xml",
+        sizes: "any",
+      },
+    ],
+    shortcut: [`/favicon.svg?${faviconVersion}`],
+    apple: [
+      {
+        url: `/apple-touch-icon.svg?${faviconVersion}`,
+        type: "image/svg+xml",
+        sizes: "180x180",
+      },
+    ],
   },
   alternates: {
     canonical: "/",
