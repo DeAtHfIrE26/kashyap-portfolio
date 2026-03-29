@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="KP icon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6E5FFF" />
+      <stop offset="100%" stop-color="#00CFFF" />
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="36" fill="#07070F" />
+  <rect x="10" y="10" width="160" height="160" rx="30" fill="none" stroke="url(#g)" stroke-width="5" />
+  <path d="M47 40h17v45l39-45h21L83 85l41 55h-21L72 99l-8 9v32H47z" fill="#F0F0FF" />
+</svg>

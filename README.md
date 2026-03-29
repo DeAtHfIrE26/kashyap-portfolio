@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## Kashyap Patel Portfolio
 
-## Getting Started
+Production-ready Next.js 14 portfolio with GSAP, WebGL, and secure contact flow using Resend + Cloudflare Turnstile.
 
-First, run the development server:
+## 1) Local Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill `.env.local` with real values:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=
+TURNSTILE_SECRET_KEY=
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Run:
 
-## Learn More
+```bash
+npm run build
+npm run lint
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 2) Required Asset Replacements (Before Deploy)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Replace `public/favicon.svg` with your custom favicon artwork (same filename recommended).
+- Replace `public/apple-touch-icon.svg` with your iOS icon artwork.
+- Place your actual resume at: `public/kashyap-patel-resume.pdf`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## 3) Contact Stack
 
-## Deploy on Vercel
+The contact form posts to `POST /api/contact`:
+- Turnstile token is verified server-side.
+- Email is sent with Resend server-side.
+- No mail API key is exposed to the browser.
+- Visitors do NOT need email verification. Only your `CONTACT_FROM_EMAIL` must be verified in Resend.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 4) Vercel Deployment Checklist
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+1. Import repo in Vercel.
+2. Add all `.env.example` variables to Production (and Preview).
+3. Set `NEXT_PUBLIC_SITE_URL` to your final domain, e.g. `https://yourdomain.com`.
+4. Deploy.
+5. Validate:
+   - `/` loads with no console errors
+   - `/kashyap-patel-resume.pdf` opens in browser
+   - `/resume` opens same PDF
+   - contact form submits successfully
+   - favicon shows in browser tab
